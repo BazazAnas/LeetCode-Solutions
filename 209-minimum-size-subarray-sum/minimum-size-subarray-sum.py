@@ -6,7 +6,6 @@ class Solution(object):
         :rtype: int
         """
         left = 0
-        right = 0 
         Sum = 0
         window = float('inf')
 
@@ -17,6 +16,7 @@ class Solution(object):
                 window = min(window , right - left + 1)
                 Sum -= nums[left]
                 left +=1
-            
-        return 0 if window == float('inf') else window
+        if window == float('inf'):
+            return 0   
+        return window
                 
