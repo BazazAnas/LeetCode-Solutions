@@ -4,15 +4,17 @@ class Solution(object):
         :type s: str
         :rtype: int
         """
-        seen = set()
+
+        # hash map solution
+
+        last = {}          
         left = 0
         best = 0
 
-        for right in range(len(s)):
-            while s[right] in seen:          
-                seen.remove(s[left])
-                left += 1
-            seen.add(s[right])
+        for right, ch in enumerate(s):
+            if ch in last and last[ch] >= left:
+                left = last[ch] + 1          
+            last[ch] = right
             best = max(best, right - left + 1)
 
         return best
