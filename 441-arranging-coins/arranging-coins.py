@@ -4,8 +4,4 @@ class Solution(object):
         :type n: int
         :rtype: int
         """
-        row = 0
-        while n > row: 
-            row += 1
-            n -= row
-        return row
+        return int((math.sqrt(8 * n + 1) - 1) // 2)
